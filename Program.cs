@@ -1,4 +1,5 @@
 using E_commerce.Data;
+using E_commerce.Data.Fake;
 using E_commerce.Models;
 using E_commerce.Repositories.Implements;
 using E_commerce.Repositories.Interfaces;
@@ -7,6 +8,8 @@ using E_commerce.Services.Interfaces;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using Microsoft.EntityFrameworkCore;
 using System.Text.Json.Serialization;
+
+
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -47,6 +50,12 @@ builder.Services.Configure<EmailSettings>(
 
 
 var app = builder.Build();
+
+using (var scope = app.Services.CreateScope())
+{
+    DbInitializer.Seed(scope.ServiceProvider);
+}
+
 
 // Configure the HTTP request pipeline.
 if (!app.Environment.IsDevelopment())
